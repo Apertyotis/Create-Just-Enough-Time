@@ -1,0 +1,23 @@
+{
+  "jet.text.processing_duration": "配方时间: %s",
+  "jet.text.processing_duration.desc": "原始配方值(仅部分机器有自定义配方时间)",
+  "jet.text.tick_duration": "理论时间: %s 刻",
+  "jet.text.tick_duration.desc": "理论满效率时最快时间",
+  "jet.text.cooldown": "工作间隔: %s 刻",
+  "jet.text.cooldown.desc": "两次工作之间会额外等待一段时间",
+  "jet.text.hold_shift": "按住 [Shift] 查看更多信息",
+  "jet.unit.tick": "刻",
+  "jet.unit.sec": "秒",
+  "jet.unit.rpm": "RPM",
+  "jet.detail.deployer": "世界交互时慢2刻, 产生额外物品(如挤奶时)会停10刻",
+  "jet.detail.saw": "若启用配置\"bulkCutting\", 则耗时%s刻/%s原料",
+  "jet.detail.crushing_wheel": "物品堆叠数越高效率越高, 低于250RPM时工作间隔延长, 销毁无关物品时无工作间隔, 效率为%s刻/64物品",
+  "jet.detail.item_drain": "物品滚动额外耗时8刻",
+  "jet.detail.mixer": "触发抬头和落下动画时, 工作间隔为2秒整",
+  "jet.detail.press": "执行工作盆配方时, 没有工作间隔",
+  "jet.detail.fan": "效率与转速无关, 每16份物品耗时150刻",
+  "jet.detail.tesla_coil": "总耗电%sFE, 最大充电速率%sFE/tick, 位于置物台上方时无工作间隔",
+  "jet.detail.distillation_tank": "机械动力版本为0.5.1时, 理论时间=配方时间/分馏塔面积(向上取整)",
+  "jet.detail.distillation_tank.new": "机械动力版本为6.0.x时, 分馏塔大小不影响速度",
+  "jet.detail.fractional_distillation": "速度随面积等比例增长"
+}

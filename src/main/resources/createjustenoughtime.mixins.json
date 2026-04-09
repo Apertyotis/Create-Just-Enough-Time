@@ -1,0 +1,57 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.apertyotis.createjustenoughtime.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "net.apertyotis.createjustenoughtime.mixin.JETMixinPlugin",
+  "refmap": "createjustenoughtime.refmap.json",
+  "mixinextras": {
+    "minVersion": "0.5.2"
+  },
+  "client": [
+    "create.BasinCategoryMixin",
+    "create.BlockCuttingCategoryMixin",
+    "create.CrushingCategoryMixin",
+    "create.DeployingCategoryMixin",
+    "create.ItemDrainCategoryMixin",
+    "create.MillingCategoryMixin",
+    "create.MixingCategoryMixin",
+    "create.PackingCategoryMixin",
+    "create.PressingCategoryMixin",
+    "create.ProcessingViaFanCategoryMixin",
+    "create.SawingCategoryMixin",
+    "create.SequencedAssemblyCategoryMixin",
+    "create.SpoutCategoryMixin",
+    "create051.CreateRecipeCategoryMixin",
+    "create600.CreateRecipeCategoryMixin",
+    "createaddition.ChargingCategoryMixin",
+    "createaddition.LiquidBurningCategoryMixin",
+    "createaddition.RollingMillCategoryMixin",
+    "createdieselgenerators.BasinFermentingCategoryMixin",
+    "createdieselgenerators.DistillationCategoryMixin",
+    "createdieselgenerators12.DistillationCategoryMixin",
+    "createdieselgenerators13.DistillationCategoryMixin",
+    "createloveandwar.DrawingCategoryMixin",
+    "createloveandwar.FractionalDistillationCategoryMixin",
+    "createloveandwar.LAWCompatJEIMixin",
+    "createloveandwar.StampingCategoryMixin",
+    "vintageimprovements.AutoCurvingCategoryMixin",
+    "vintageimprovements.CentrifugationCategoryMixin",
+    "vintageimprovements.CoilingCategoryMixin",
+    "vintageimprovements.CurvingCategoryMixin",
+    "vintageimprovements.GrinderPolishingCategoryMixin",
+    "vintageimprovements.GrinderSandpaperPolishingCategoryMixin",
+    "vintageimprovements.LeavesVibratingCategoryMixin",
+    "vintageimprovements.PressurizingCategoryMixin",
+    "vintageimprovements.TurningCategoryMixin",
+    "vintageimprovements.UnpackingCategoryMixin",
+    "vintageimprovements.VacuumizingCategoryMixin",
+    "vintageimprovements.VibratingCategoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "createbigcannons.MeltingCategoryMixin"
+  ]
+}
