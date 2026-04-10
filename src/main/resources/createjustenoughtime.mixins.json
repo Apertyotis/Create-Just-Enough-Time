@@ -27,6 +27,7 @@
     "createaddition.ChargingCategoryMixin",
     "createaddition.LiquidBurningCategoryMixin",
     "createaddition.RollingMillCategoryMixin",
+    "createbigcannons.MeltingCategoryMixin",
     "createdieselgenerators.BasinFermentingCategoryMixin",
     "createdieselgenerators.DistillationCategoryMixin",
     "createdieselgenerators12.DistillationCategoryMixin",
@@ -50,8 +51,5 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  },
-  "mixins": [
-    "createbigcannons.MeltingCategoryMixin"
-  ]
+  }
 }

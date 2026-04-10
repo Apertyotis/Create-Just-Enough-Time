@@ -1,5 +1,8 @@
 package net.apertyotis.createjustenoughtime.mixin.create;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.compat.jei.category.SequencedAssemblyCategory;
@@ -21,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.text.DecimalFormat;
 import java.util.Optional;
 
-@Mixin(value = SequencedAssemblyCategory.class, remap = false)
+@Mixin(value = SequencedAssemblyCategory.class, remap = false, priority = 2000)
 public abstract class SequencedAssemblyCategoryMixin extends CreateRecipeCategory<SequencedAssemblyRecipe> {
 
     @Shadow
@@ -80,10 +83,11 @@ public abstract class SequencedAssemblyCategoryMixin extends CreateRecipeCategor
     }
 
     // 有多种装配产物时，无需再另外绘制随机废料的问号槽
-    @ModifyVariable(
+    @Definition(id = "singleOutput", local = @Local(name = "singleOutput", type = boolean.class))
+    @Expression("singleOutput")
+    @ModifyExpressionValue(
             method = "draw(Lcom/simibubi/create/content/processing/sequenced/SequencedAssemblyRecipe;Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;Lnet/minecraft/client/gui/GuiGraphics;DD)V",
-            at = @At(value = "LOAD", ordinal = 1),
-            name = "singleOutput"
+            at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1)
     )
     private boolean cancelDrawByproduct(boolean singleOutput, @Local(argsOnly = true) SequencedAssemblyRecipe recipe) {
         if (!AllConfig.display_all_assembly_results)
@@ -92,15 +96,15 @@ public abstract class SequencedAssemblyCategoryMixin extends CreateRecipeCategor
     }
 
     // 有多种装配产物时，也无需再另外添加随机废料的tooltip
-    @ModifyVariable(
+    @Definition(id = "singleOutput", local = @Local(name = "singleOutput", type = boolean.class))
+    @Expression("singleOutput")
+    @ModifyExpressionValue(
             method = "getTooltipStrings(Lcom/simibubi/create/content/processing/sequenced/SequencedAssemblyRecipe;Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;DD)Ljava/util/List;",
-            at = @At(value = "LOAD"),
-            name = "singleOutput"
+            at = @At(value = "MIXINEXTRAS:EXPRESSION")
     )
     private boolean cancelAddByproductTooltip(boolean singleOutput, @Local(argsOnly = true) SequencedAssemblyRecipe recipe) {
         if (!AllConfig.display_all_assembly_results)
             return singleOutput;
         return singleOutput || recipe.resultPool.size() > 1;
     }
-
 }

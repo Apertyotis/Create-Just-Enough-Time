@@ -5,15 +5,12 @@ import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
 import org.apache.maven.artifact.versioning.InvalidVersionSpecificationException;
 import org.apache.maven.artifact.versioning.VersionRange;
 
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Supplier;
 
 public enum Mods {
-    CreateAndesiteAbound("CreateAndesiteAbound", "[0.0.1,1.0)"),
-    Create("Create", "[0.5.1,6.0.10]",
+    CreateAndesiteAbound("[0.0.1,1.0)"),
+    Create("[0.5.1,6.0.10]",
             "BasinCategoryMixin",
             "BlockCuttingCategoryMixin",
             "CrushingCategoryMixin",
@@ -27,20 +24,22 @@ public enum Mods {
             "SawingCategoryMixin",
             "SequencedAssemblyCategoryMixin",
             "SpoutCategoryMixin"),
-    Create051("Create", "[0.5.1,0.5.2)", "CreateRecipeCategoryMixin"),
-    Create600("Create", "[6.0.0,6.0.10]", "CreateRecipeCategoryMixin"),
-    CreateAddition("CreateAddition", "[1.2.3,)",
+    Create051("Create051", "Create", "[0.5.1,0.5.2)",
+            List.of("CreateRecipeCategoryMixin")),
+    Create600("Create600", "Create", "[6.0.0,6.0.10]",
+            List.of("CreateRecipeCategoryMixin")),
+    CreateAddition("[1.2.3,)",
             "ChargingCategoryMixin",
             "LiquidBurningCategoryMixin",
             "RollingMillCategoryMixin"),
-    CreateDieselGenerators("CreateDieselGenerators", "[0.0.1,)",
+    CreateDieselGenerators("[0.0.1,)",
             "BasinFermentingCategoryMixin",
             "DistillationCategoryMixin"),
-    CreateDieselGenerators12("CreateDieselGenerators", "[1.20.1-1.2i]",
-            "DistillationCategoryMixin"),
-    CreateDieselGenerators13("CreateDieselGenerators", "[1.20.1-1.3,)",
-            "DistillationCategoryMixin"),
-    VintageImprovements("VintageImprovements", "[0.3.6.0,)",
+    CreateDieselGenerators12("CreateDieselGenerators12", "CreateDieselGenerators", "[1.20.1-1.2i]",
+            List.of("DistillationCategoryMixin")),
+    CreateDieselGenerators13("CreateDieselGenerators13", "CreateDieselGenerators", "[1.20.1-1.3,)",
+            List.of("DistillationCategoryMixin")),
+    VintageImprovements("[0.3.6.0,)",
             "AutoCurvingCategoryMixin",
             "CentrifugationCategoryMixin",
             "CoilingCategoryMixin",
@@ -53,29 +52,43 @@ public enum Mods {
             "UnpackingCategoryMixin",
             "VacuumizingCategoryMixin",
             "VibratingCategoryMixin"),
-    CreateLoveAndWar("CreateLoveAndWar", "[0.4.1,)",
+    CreateLoveAndWar("[0.4.1,)",
             "LAWCompatJEIMixin",
             "DrawingCategoryMixin",
             "StampingCategoryMixin",
             "FractionalDistillationCategoryMixin"),
-    CreateBigCannons("CreateBigCannons", "[5.8.2,)",
+    CreateBigCannons("[5.8.2,)",
             "MeltingCategoryMixin"),
-    Ratatouille("Ratatouille", "[1.3.8,)");
+    Ratatouille("[1.3.8,)");
 
-    private final String path;
-    private final String id;
-    private final String version;
-    private final String[] mixins;
+    private String path;
+    private String id;
+    private String version;
+    private List<String> mixins;
+    private List<String> blacklist;
 
     private Boolean loaded = null;
 
     private static Map<String, ModInfo> modInfoMap = null;
 
-    Mods(String id, String version, String... mixins) {
-        this.path = name().toLowerCase(Locale.ROOT);
+    Mods(String version, String... mixins) {
+        init(name(), name(), version, Arrays.asList(mixins), List.of());
+    }
+
+    Mods(String path, String id, String version, List<String> mixins) {
+        init(path, id, version, mixins, List.of());
+    }
+
+    Mods(String path, String id, String version, List<String> mixins, List<String> blacklist) {
+        init(path, id, version, mixins, blacklist);
+    }
+
+    private void init(String path, String id, String version, List<String> mixins, List<String> blacklist) {
+        this.path = path.toLowerCase(Locale.ROOT);
         this.id = id.toLowerCase(Locale.ROOT);
         this.version = version;
         this.mixins = mixins;
+        this.blacklist = blacklist;
     }
 
     // 在 mixin 应用阶段判断 mod 加载信息
@@ -124,7 +137,11 @@ public enum Mods {
         return path;
     }
 
-    public String[] getMixins() {
+    public List<String> getMixins() {
         return mixins;
+    }
+
+    public List<String> getBlacklist() {
+        return blacklist;
     }
 }
