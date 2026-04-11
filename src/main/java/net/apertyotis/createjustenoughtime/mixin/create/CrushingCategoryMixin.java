@@ -26,7 +26,7 @@ public abstract class CrushingCategoryMixin extends CreateRecipeCategory<Abstrac
             int bulkSize = RecipeCalculator.findBulkSize(recipe);
             int estimated = RecipeCalculator.getCrushingTime(raw, bulkSize);
             int destroyTime = RecipeCalculator.getCrushingTime(100, 64);
-            new RecipeTooltip(estimated)
+            new RecipeTooltip(Component.translatable("jet.unit.tick_per_item", estimated, bulkSize).getString())
                     .withRPM()
                     .withRawTime(raw)
                     .withDelay(1)

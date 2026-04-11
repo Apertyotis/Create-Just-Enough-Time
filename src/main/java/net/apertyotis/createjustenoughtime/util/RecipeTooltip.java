@@ -8,28 +8,33 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 
 public class RecipeTooltip {
-    int estimatedDuration;
-    int processingDuration = -1;
-    int delay = -1;
-    int rpm = -1;
+    String estimatedDuration;
+    String processingDuration;
+    String delay;
+    String rpm;
     Component detail = null;
 
     public RecipeTooltip(int estimatedDuration) {
+        String unit = Component.translatable("jet.unit.tick").getString();
+        this.estimatedDuration = String.format("%d %s", estimatedDuration, unit);
+    }
+
+    public RecipeTooltip(String estimatedDuration) {
         this.estimatedDuration = estimatedDuration;
     }
 
     public RecipeTooltip withRPM() {
-        rpm = RecipeCalculator.getMaxSpeed();
+        rpm = String.valueOf(RecipeCalculator.getMaxSpeed());
         return this;
     }
 
     public RecipeTooltip withRawTime(int value) {
-        processingDuration = value;
+        processingDuration = String.valueOf(value);
         return this;
     }
 
     public RecipeTooltip withDelay(int value) {
-        delay = value;
+        delay = String.valueOf(value);
         return this;
     }
 
@@ -54,22 +59,22 @@ public class RecipeTooltip {
     public void addAll(ITooltipBuilder tooltip) {
         boolean detailed = showDetail();
         Component estimated = Component.translatable("jet.text.tick_duration", estimatedDuration);
-        if (detailed && rpm > -1) {
+        if (detailed && rpm != null) {
             String unit = Component.translatable("jet.unit.rpm").getString();
             estimated = estimated.copy().append(
-                    Component.literal(String.format(" (%dx %s)", rpm, unit)).withStyle(ChatFormatting.AQUA));
+                    Component.literal(String.format(" (%sx %s)", rpm, unit)).withStyle(ChatFormatting.AQUA));
         }
         tooltip.add(estimated);
         if (detailed)
             addDescText(tooltip, "jet.text.tick_duration.desc");
 
-        if (delay > -1) {
+        if (delay != null) {
             tooltip.add(Component.translatable("jet.text.cooldown", delay));
             if (detailed)
                 addDescText(tooltip, "jet.text.cooldown.desc");
         }
 
-        if (processingDuration > -1 && detailed) {
+        if (processingDuration != null && detailed) {
             tooltip.add(Component.translatable("jet.text.processing_duration", processingDuration));
             addDescText(tooltip, "jet.text.processing_duration.desc");
         }

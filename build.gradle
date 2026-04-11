@@ -129,7 +129,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:create-love-war-969517:7221835")
     compileOnly fg.deobf("curse.maven:create-big-cannons-646668:7689049")
 
-//    implementation fg.deobf("curse.maven:createjeicompat-1422344:7688366")
+    implementation fg.deobf("curse.maven:createjeicompat-1422344:7688366")
 
 //    implementation fg.deobf("curse.maven:create-ratatouille-983234:7488626")
 
