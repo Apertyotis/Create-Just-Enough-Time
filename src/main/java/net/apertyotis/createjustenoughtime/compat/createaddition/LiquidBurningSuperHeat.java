@@ -6,9 +6,9 @@ import com.simibubi.create.foundation.recipe.RecipeFinder;
 import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.material.Fluid;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -21,7 +21,7 @@ public class LiquidBurningSuperHeat {
     private static List<ItemStack> getBuckets() {
         if (buckets == null) {
             buckets = new ArrayList<>();
-            Set<Fluid> fluids = new HashSet<>();
+            Set<Item> items = new HashSet<>();
             Level level = Minecraft.getInstance().level;
             if (level == null)
                 return buckets;
@@ -33,11 +33,11 @@ public class LiquidBurningSuperHeat {
             }).forEach(recipe -> {
                 for (var ingredient: ((LiquidBurningRecipe) recipe).getFluidIngredient().getMatchingFluidStacks()) {
                     if (ingredient != null)
-                        fluids.add(ingredient.getFluid());
+                        items.add(ingredient.getFluid().getBucket());
                 }
             });
-            for (Fluid fluid: fluids) {
-                buckets.add(new ItemStack(fluid.getBucket()));
+            for (Item item: items) {
+                buckets.add(new ItemStack(item));
             }
         }
         return buckets;
