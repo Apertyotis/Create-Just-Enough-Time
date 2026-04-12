@@ -6,11 +6,17 @@ import com.simibubi.create.foundation.recipe.RecipeFinder;
 import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class LiquidBurningSuperHeat {
     private static List<ItemStack> buckets;
@@ -18,20 +24,24 @@ public class LiquidBurningSuperHeat {
     private static List<ItemStack> getBuckets() {
         if (buckets == null) {
             buckets = new ArrayList<>();
+            Set<Item> items = new HashSet<>();
             Level level = Minecraft.getInstance().level;
             if (level == null)
                 return buckets;
             RecipeFinder.get(null, level, recipe -> {
-                if (recipe instanceof LiquidBurningRecipe burningRecipe) {
+                if (recipe.value() instanceof LiquidBurningRecipe burningRecipe) {
                     return burningRecipe.isSuperheated();
                 }
                 return false;
             }).forEach(recipe -> {
-                for (var ingredient: ((LiquidBurningRecipe) recipe).getFluidIngredient().getMatchingFluidStacks()) {
-                    if (ingredient != null)
-                        buckets.add(new ItemStack(ingredient.getFluid().getBucket()));
+                for (FluidStack stack: ((LiquidBurningRecipe) recipe.value()).getFluidInput().getFluids()) {
+                    if (stack != null)
+                        items.add(stack.getFluid().getBucket());
                 }
             });
+            for (Item item: items) {
+                buckets.add(new ItemStack(item));
+            }
         }
         return buckets;
     }

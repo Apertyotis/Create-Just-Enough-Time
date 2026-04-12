@@ -8,7 +8,9 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -21,11 +23,11 @@ public abstract class GrinderPolishingCategoryMixin extends CreateRecipeCategory
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, PolishingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<PolishingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 63 && mouseX < 97 && mouseY > 33 && mouseY < 64) {
-            int raw = recipe.getProcessingDuration();
+            int raw = recipe.value().getProcessingDuration();
             int estimated = RecipeCalculator.getPolishingTime(raw);
-            int bulkSize = RecipeCalculator.findBulkSize(recipe);
+            int bulkSize = RecipeCalculator.findBulkSize(recipe.value());
             int rawBulk = raw * (int) Math.ceil(bulkSize / 5f);
             int estimatedBulk = RecipeCalculator.getPolishingTime(rawBulk);
 

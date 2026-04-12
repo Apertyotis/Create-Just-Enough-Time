@@ -16,9 +16,9 @@ import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Slice;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.text.DecimalFormat;
@@ -31,7 +31,7 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, EmptyingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<EmptyingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 74 && mouseX < 102 && mouseY > 21 && mouseY < 45) {
             new RecipeTooltip(20)
                     .withDetailed(Component.translatable("jet.detail.item_drain"))
@@ -55,7 +55,7 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
         if (!AllConfig.display_chance_for_item_drain)
             return original.call(instance, itemStack);
         return original.call(instance, itemStack).addRichTooltipCallback((view, tooltip) -> {
-            float chance = recipe.getRollableResults().get(0).getChance();
+            float chance = recipe.getRollableResults().getFirst().getChance();
             if (chance != 1) {
                 DecimalFormat df = new DecimalFormat("0.####");
                 String chanceString = df.format(chance * 100);
@@ -70,10 +70,8 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
             method = "setRecipe(Lmezz/jei/api/gui/builder/IRecipeLayoutBuilder;Lcom/simibubi/create/content/fluids/transfer/EmptyingRecipe;Lmezz/jei/api/recipe/IFocusGroup;)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lmezz/jei/api/gui/builder/IRecipeSlotBuilder;setBackground(Lmezz/jei/api/gui/drawable/IDrawable;II)Lmezz/jei/api/gui/builder/IRecipeSlotBuilder;"
-            ),
-            slice = @Slice(
-                    from = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/fluids/transfer/EmptyingRecipe;getResultingFluid()Lnet/minecraftforge/fluids/FluidStack;")
+                    target = "Lmezz/jei/api/gui/builder/IRecipeSlotBuilder;setBackground(Lmezz/jei/api/gui/drawable/IDrawable;II)Lmezz/jei/api/gui/builder/IRecipeSlotBuilder;",
+                    ordinal = 1
             )
     )
     private IRecipeSlotBuilder redirectSetBackground(
@@ -86,6 +84,6 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
         if (!AllConfig.display_chance_for_item_drain)
             return original.call(instance, iDrawable, x, y);
 
-        return instance.setBackground(getRenderedSlot(recipe.getRollableResults().get(0)), x, y);
+        return instance.setBackground(getRenderedSlot(recipe.getRollableResults().getFirst()), x, y);
     }
 }

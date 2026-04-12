@@ -8,6 +8,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -20,10 +21,10 @@ public abstract class CrushingCategoryMixin extends CreateRecipeCategory<Abstrac
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, AbstractCrushingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<AbstractCrushingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 44 && mouseX < 132 && mouseY > 24 && mouseY < 71) {
-            int raw = recipe.getProcessingDuration();
-            int bulkSize = RecipeCalculator.findBulkSize(recipe);
+            int raw = recipe.value().getProcessingDuration();
+            int bulkSize = RecipeCalculator.findBulkSize(recipe.value());
             int estimated = RecipeCalculator.getCrushingTime(raw, bulkSize);
             int destroyTime = RecipeCalculator.getCrushingTime(100, 64);
             new RecipeTooltip(Component.translatable("jet.unit.tick_per_item", estimated, bulkSize).getString())

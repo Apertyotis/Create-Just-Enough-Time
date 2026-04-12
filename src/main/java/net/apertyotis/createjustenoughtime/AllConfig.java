@@ -1,36 +1,36 @@
 package net.apertyotis.createjustenoughtime;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
-@Mod.EventBusSubscriber(modid = CreateJustEnoughTime.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = CreateJustEnoughTime.MOD_ID, value = Dist.CLIENT)
 public class AllConfig {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final Client CLIENT;
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
 
     static {
         // 构造配置
-        Pair<Client, ForgeConfigSpec> pair = BUILDER.configure(Client::new);
+        Pair<Client, ModConfigSpec> pair = BUILDER.configure(Client::new);
         CLIENT = pair.getLeft();
         CLIENT_SPEC = pair.getRight();
     }
 
     // client 配置定义
     public static class Client {
-        public final ForgeConfigSpec.BooleanValue DISPLAY_PRECISE_CHANCE;
-        public final ForgeConfigSpec.BooleanValue DISPLAY_ALL_ASSEMBLY_RESULTS;
-        public final ForgeConfigSpec.BooleanValue DISPLAY_CHANCE_FOR_ITEM_DRAIN;
-        public final ForgeConfigSpec.BooleanValue DISPLAY_SUPER_HEATING_FUEL;
-        public final ForgeConfigSpec.BooleanValue FIX_LOVE_AND_WAR_JEI;
+        public final ModConfigSpec.BooleanValue DISPLAY_PRECISE_CHANCE;
+        public final ModConfigSpec.BooleanValue DISPLAY_ALL_ASSEMBLY_RESULTS;
+        public final ModConfigSpec.BooleanValue DISPLAY_CHANCE_FOR_ITEM_DRAIN;
+        public final ModConfigSpec.BooleanValue DISPLAY_SUPER_HEATING_FUEL;
 
-        Client(ForgeConfigSpec.Builder builder) {
+        Client(ModConfigSpec.Builder builder) {
             // 其他 JEI 调整
-            builder.comment("Misc").push("misc");
+            builder.push("misc");
             DISPLAY_PRECISE_CHANCE = builder
                     .comment("Processing outputs display detailed probabilities, accurate to four decimal places")
                     .define("display_precise_chance", true);
@@ -44,9 +44,6 @@ public class AllConfig {
                     .comment("If Create Craft&Addition is installed, a list of items available for super heating will display, including Blaze Cake and Fuel Bucket")
                     .comment("Unlike the original Create, which only displays Blaze Cake")
                     .define("display_super_heating_fuel", true);
-            FIX_LOVE_AND_WAR_JEI = builder
-                    .comment("Fix various JEI display errors in Create: Love & War")
-                    .define("fix_love_and_war_jei", true);
             builder.pop();
         }
     }
@@ -56,7 +53,6 @@ public class AllConfig {
     public static boolean display_all_assembly_results;
     public static boolean display_chance_for_item_drain;
     public static boolean display_super_heating_fuel;
-    public static boolean fix_love_and_war_jei;
 
     // 重载配置时，更新缓存
     @SubscribeEvent
@@ -68,6 +64,5 @@ public class AllConfig {
         display_all_assembly_results = CLIENT.DISPLAY_ALL_ASSEMBLY_RESULTS.get();
         display_chance_for_item_drain = CLIENT.DISPLAY_CHANCE_FOR_ITEM_DRAIN.get();
         display_super_heating_fuel = CLIENT.DISPLAY_SUPER_HEATING_FUEL.get();
-        fix_love_and_war_jei = CLIENT.FIX_LOVE_AND_WAR_JEI.get();
     }
 }

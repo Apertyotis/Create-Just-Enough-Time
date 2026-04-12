@@ -1,4 +1,13 @@
 {
+  "createjustenoughtime.configuration.title": "Create: Just Enough Time Configs",
+  "createjustenoughtime.configuration.misc": "Misc",
+  "createjustenoughtime.configuration.section.createjustenoughtime.client.toml": "Create: Just Enough Time Configs",
+  "createjustenoughtime.configuration.section.createjustenoughtime.client.toml.title": "Create: Just Enough Time Configs",
+  "createjustenoughtime.configuration.display_precise_chance": "Display precise chance",
+  "createjustenoughtime.configuration.display_all_assembly_results": "Display all assembly results",
+  "createjustenoughtime.configuration.display_chance_for_item_drain": "Display chance for item drain",
+  "createjustenoughtime.configuration.display_super_heating_fuel": "Display super heating fuel",
+
   "jet.text.processing_duration": "Processing Duration: %s",
   "jet.text.processing_duration.desc": "Raw recipe time (only some machines support this property)",
   "jet.text.tick_duration": "Estimated Duration: %s",

@@ -16,6 +16,7 @@ import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -31,9 +32,9 @@ public abstract class PressurizingCategoryMixin extends BasinCategory {
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, BasinRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<BasinRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 90 && mouseX < 120 && mouseY > 9 && mouseY < 76) {
-            int raw = recipe.getProcessingDuration();
+            int raw = recipe.value().getProcessingDuration();
             if (raw == 0)
                 raw = 100;
             new RecipeTooltip(RecipeCalculator.getVacuumTime(raw))

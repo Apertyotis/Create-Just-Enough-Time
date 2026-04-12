@@ -1,16 +1,18 @@
 {
   "required": true,
-  "minVersion": "0.8",
   "package": "net.apertyotis.createjustenoughtime.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "plugin": "net.apertyotis.createjustenoughtime.mixin.JETMixinPlugin",
-  "refmap": "createjustenoughtime.refmap.json",
   "mixinextras": {
     "minVersion": "0.5.2"
+  },
+  "injectors": {
+    "defaultRequire": 1
   },
   "client": [
     "create.BasinCategoryMixin",
     "create.BlockCuttingCategoryMixin",
+    "create.CreateRecipeCategoryMixin",
     "create.CrushingCategoryMixin",
     "create.DeployingCategoryMixin",
     "create.ItemDrainCategoryMixin",
@@ -22,20 +24,12 @@
     "create.SawingCategoryMixin",
     "create.SequencedAssemblyCategoryMixin",
     "create.SpoutCategoryMixin",
-    "create051.CreateRecipeCategoryMixin",
-    "create600.CreateRecipeCategoryMixin",
     "createaddition.ChargingCategoryMixin",
     "createaddition.LiquidBurningCategoryMixin",
     "createaddition.RollingMillCategoryMixin",
     "createbigcannons.MeltingCategoryMixin",
     "createdieselgenerators.BasinFermentingCategoryMixin",
     "createdieselgenerators.DistillationCategoryMixin",
-    "createdieselgenerators12.DistillationCategoryMixin",
-    "createdieselgenerators13.DistillationCategoryMixin",
-    "createloveandwar.DrawingCategoryMixin",
-    "createloveandwar.FractionalDistillationCategoryMixin",
-    "createloveandwar.LAWCompatJEIMixin",
-    "createloveandwar.StampingCategoryMixin",
     "vintageimprovements.AutoCurvingCategoryMixin",
     "vintageimprovements.CentrifugationCategoryMixin",
     "vintageimprovements.CoilingCategoryMixin",
@@ -48,8 +42,5 @@
     "vintageimprovements.UnpackingCategoryMixin",
     "vintageimprovements.VacuumizingCategoryMixin",
     "vintageimprovements.VibratingCategoryMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  ]
 }

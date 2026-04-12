@@ -7,6 +7,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -20,7 +21,7 @@ public abstract class AutoCurvingCategoryMixin extends CreateRecipeCategory<Craf
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, CraftingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<CraftingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 70 && mouseX < 103 && mouseY > -1 && mouseY < 48) {
             new RecipeTooltip(RecipeCalculator.getPressingTime())
                     .withRPM()

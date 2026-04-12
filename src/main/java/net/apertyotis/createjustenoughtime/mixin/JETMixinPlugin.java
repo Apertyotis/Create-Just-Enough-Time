@@ -21,11 +21,6 @@ public class JETMixinPlugin implements IMixinConfigPlugin {
         enabledMixins = new HashSet<>();
         Set<String> blacklist = new HashSet<>();
 
-        if (Mods.CreateAndesiteAbound.isLoaded()) {
-            CreateJustEnoughTime.LOGGER.warn("This mod won't work with Create: Andesite Abound. All features disabled.");
-            return;
-        }
-
         for (Mods mod : Mods.values()) {
             if (mod.isLoaded()) {
                 for (String mixin: mod.getMixins()) {

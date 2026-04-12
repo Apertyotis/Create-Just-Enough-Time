@@ -14,6 +14,7 @@ import net.apertyotis.createjustenoughtime.compat.Mods;
 import net.apertyotis.createjustenoughtime.compat.createaddition.LiquidBurningSuperHeat;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -29,9 +30,9 @@ public abstract class BasinFermentingCategoryMixin extends CreateRecipeCategory<
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, BasinRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<BasinRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if(mouseX > 90 && mouseX < 121 && mouseY > 41 && mouseY < 73) {
-            int raw = recipe.getProcessingDuration();
+            int raw = recipe.value().getProcessingDuration();
             new RecipeTooltip(raw)
                     .withDelay(2)
                     .withRawTime(raw)

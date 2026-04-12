@@ -7,6 +7,7 @@ import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -20,7 +21,7 @@ public abstract class LeavesVibratingCategoryMixin extends CreateRecipeCategory<
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, LeavesVibratingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<LeavesVibratingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 39 && mouseX < 73 && mouseY > 19 && mouseY < 57) {
             int raw = 100;
             new RecipeTooltip(RecipeCalculator.getVibratingTime(raw))

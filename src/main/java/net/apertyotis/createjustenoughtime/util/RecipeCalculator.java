@@ -1,8 +1,6 @@
 package net.apertyotis.createjustenoughtime.util;
 
 import com.simibubi.create.infrastructure.config.AllConfigs;
-import net.apertyotis.createjustenoughtime.compat.Mods;
-import net.apertyotis.createjustenoughtime.compat.create051.maxRotationSpeed;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -10,11 +8,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 public class RecipeCalculator {
     public static int getMaxSpeed() {
-        if (Mods.Create051.isLoaded())
-            return maxRotationSpeed.get();
-        if (Mods.Create600.isLoaded())
-            return AllConfigs.server().kinetics.maxRotationSpeed.get();
-        return 256;
+        return AllConfigs.server().kinetics.maxRotationSpeed.get();
     }
 
     public static int findBulkSize(Recipe<?> recipe) {

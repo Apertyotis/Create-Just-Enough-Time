@@ -1,7 +1,7 @@
 package net.apertyotis.createjustenoughtime.compat;
 
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
+import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.moddiscovery.ModInfo;
 import org.apache.maven.artifact.versioning.InvalidVersionSpecificationException;
 import org.apache.maven.artifact.versioning.VersionRange;
 
@@ -9,10 +9,10 @@ import java.util.*;
 import java.util.function.Supplier;
 
 public enum Mods {
-    CreateAndesiteAbound("[0.0.1,1.0)"),
-    Create("[0.5.1,6.0.10]",
+    Create("[6.0.0,)",
             "BasinCategoryMixin",
             "BlockCuttingCategoryMixin",
+            "CreateRecipeCategoryMixin",
             "CrushingCategoryMixin",
             "DeployingCategoryMixin",
             "ItemDrainCategoryMixin",
@@ -24,22 +24,14 @@ public enum Mods {
             "SawingCategoryMixin",
             "SequencedAssemblyCategoryMixin",
             "SpoutCategoryMixin"),
-    Create051("Create051", "Create", "[0.5.1,0.5.2)",
-            List.of("CreateRecipeCategoryMixin")),
-    Create600("Create600", "Create", "[6.0.0,6.0.10]",
-            List.of("CreateRecipeCategoryMixin")),
-    CreateAddition("[1.2.3,)",
+    CreateAddition("[1.5.10,)",
             "ChargingCategoryMixin",
             "LiquidBurningCategoryMixin",
             "RollingMillCategoryMixin"),
-    CreateDieselGenerators("[0.0.1,)",
+    CreateDieselGenerators("[1.21.1-1.3.11,)",
             "BasinFermentingCategoryMixin",
             "DistillationCategoryMixin"),
-    CreateDieselGenerators12("CreateDieselGenerators12", "CreateDieselGenerators", "[1.20.1-1.2i]",
-            List.of("DistillationCategoryMixin")),
-    CreateDieselGenerators13("CreateDieselGenerators13", "CreateDieselGenerators", "[1.20.1-1.3,)",
-            List.of("DistillationCategoryMixin")),
-    VintageImprovements("[0.3.6.0,)",
+    VintageImprovements("[0.0.0.1,)",
             "AutoCurvingCategoryMixin",
             "CentrifugationCategoryMixin",
             "CoilingCategoryMixin",
@@ -52,14 +44,8 @@ public enum Mods {
             "UnpackingCategoryMixin",
             "VacuumizingCategoryMixin",
             "VibratingCategoryMixin"),
-    CreateLoveAndWar("[0.4.1,)",
-            "LAWCompatJEIMixin",
-            "DrawingCategoryMixin",
-            "StampingCategoryMixin",
-            "FractionalDistillationCategoryMixin"),
-    CreateBigCannons("[5.8.2,)",
-            "MeltingCategoryMixin"),
-    Ratatouille("[1.3.8,)");
+    CreateBigCannons("[5.11.2,)",
+            "MeltingCategoryMixin");
 
     private String path;
     private String id;

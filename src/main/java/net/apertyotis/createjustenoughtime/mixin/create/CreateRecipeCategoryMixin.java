@@ -1,7 +1,8 @@
-package net.apertyotis.createjustenoughtime.mixin.create051;
+package net.apertyotis.createjustenoughtime.mixin.create;
 
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
+import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.apertyotis.createjustenoughtime.AllConfig;
 import net.minecraft.ChatFormatting;
@@ -14,12 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.text.DecimalFormat;
 
-@SuppressWarnings("removal")
 @Mixin(value = CreateRecipeCategory.class, remap = false)
 public abstract class CreateRecipeCategoryMixin<T extends Recipe<?>> implements IRecipeCategory<T> {
     // 显示概率精确值
     @Inject(method = "addStochasticTooltip", at = @At("HEAD"), cancellable = true)
-    private static void redirectTooltipCallback(ProcessingOutput output, CallbackInfoReturnable<mezz.jei.api.gui.ingredient.IRecipeSlotTooltipCallback> cir) {
+    private static void redirectTooltipCallback(ProcessingOutput output, CallbackInfoReturnable<IRecipeSlotRichTooltipCallback> cir) {
         if (!AllConfig.display_precise_chance)
             return;
         cir.setReturnValue((view, tooltip) -> {
@@ -27,7 +27,7 @@ public abstract class CreateRecipeCategoryMixin<T extends Recipe<?>> implements 
             if (chance != 1) {
                 DecimalFormat df = new DecimalFormat("0.####");
                 String chanceString = df.format(chance * 100);
-                tooltip.add(1, Component.translatable("create.recipe.processing.chance", chanceString)
+                tooltip.add(Component.translatable("create.recipe.processing.chance", chanceString)
                         .withStyle(ChatFormatting.GOLD));
             }
         });

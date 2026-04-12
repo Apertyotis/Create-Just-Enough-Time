@@ -6,6 +6,7 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -19,9 +20,9 @@ public abstract class TurningCategoryMixin extends CreateRecipeCategory<TurningR
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, TurningRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<TurningRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 54 && mouseX < 97 && mouseY > 24 && mouseY < 65) {
-            int raw = recipe.getProcessingDuration();
+            int raw = recipe.value().getProcessingDuration();
             if (raw <= 0)
                 raw = 200;
             new RecipeTooltip((int) Math.ceil(raw / 2f))

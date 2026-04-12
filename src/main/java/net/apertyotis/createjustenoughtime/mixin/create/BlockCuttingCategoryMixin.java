@@ -7,6 +7,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.apertyotis.createjustenoughtime.util.RecipeCalculator;
 import net.apertyotis.createjustenoughtime.util.RecipeTooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.spongepowered.asm.mixin.Mixin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -19,11 +20,11 @@ public abstract class BlockCuttingCategoryMixin extends CreateRecipeCategory<Blo
 
     @Override
     @ParametersAreNonnullByDefault
-    public void getTooltip(ITooltipBuilder tooltip, BlockCuttingCategory.CondensedBlockCuttingRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<BlockCuttingCategory.CondensedBlockCuttingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 25 && mouseX < 58 && mouseY > 26 && mouseY < 60) {
             int raw = 50;
             int estimated = RecipeCalculator.getSawingTime(raw);
-            int bulkSize = RecipeCalculator.findBulkSize(recipe);
+            int bulkSize = RecipeCalculator.findBulkSize(recipe.value());
             int rawBulk = raw * (int) Math.ceil(bulkSize / 5f);
             int estimatedBulk = RecipeCalculator.getSawingTime(rawBulk);
 

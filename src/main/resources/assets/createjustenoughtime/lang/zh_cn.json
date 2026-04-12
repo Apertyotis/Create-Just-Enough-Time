@@ -1,4 +1,13 @@
 {
+  "createjustenoughtime.configuration.title": "机械动力: 预借时间",
+  "createjustenoughtime.configuration.misc": "杂项",
+  "createjustenoughtime.configuration.section.createjustenoughtime.client.toml": "机械动力: 预借时间",
+  "createjustenoughtime.configuration.section.createjustenoughtime.client.toml.title": "机械动力: 预借时间",
+  "createjustenoughtime.configuration.display_precise_chance": "配方概率显示到小数点后四位",
+  "createjustenoughtime.configuration.display_all_assembly_results": "显示序列装配所有产物",
+  "createjustenoughtime.configuration.display_chance_for_item_drain": "修复分液池不显示配方概率",
+  "createjustenoughtime.configuration.display_super_heating_fuel": "显示超级加热液体燃料",
+
   "jet.text.processing_duration": "配方时间: %s",
   "jet.text.processing_duration.desc": "原始配方值(仅部分机器有自定义配方时间)",
   "jet.text.tick_duration": "理论时间: %s",
@@ -18,7 +27,6 @@
   "jet.detail.press": "执行工作盆配方时, 没有工作间隔",
   "jet.detail.fan": "效率与转速无关, 每16份物品耗时150刻",
   "jet.detail.tesla_coil": "总耗电%sFE, 最大充电速率%sFE/刻, 位于置物台上方时无工作间隔",
-  "jet.detail.distillation_tank": "机械动力版本为0.5.1时, 理论时间=配方时间/分馏塔面积(向上取整)",
-  "jet.detail.distillation_tank.new": "机械动力版本为6.0.x时, 分馏塔大小不影响速度",
+  "jet.detail.distillation_tank": "机械动力版本为6.0.x时, 分馏塔大小不影响速度",
   "jet.detail.fractional_distillation": "速度随面积等比例增长"
 }
