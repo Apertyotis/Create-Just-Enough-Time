@@ -8,9 +8,12 @@ import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class LiquidBurningSuperHeat {
     private static List<ItemStack> buckets;
@@ -18,6 +21,7 @@ public class LiquidBurningSuperHeat {
     private static List<ItemStack> getBuckets() {
         if (buckets == null) {
             buckets = new ArrayList<>();
+            Set<Fluid> fluids = new HashSet<>();
             Level level = Minecraft.getInstance().level;
             if (level == null)
                 return buckets;
@@ -29,9 +33,12 @@ public class LiquidBurningSuperHeat {
             }).forEach(recipe -> {
                 for (var ingredient: ((LiquidBurningRecipe) recipe).getFluidIngredient().getMatchingFluidStacks()) {
                     if (ingredient != null)
-                        buckets.add(new ItemStack(ingredient.getFluid().getBucket()));
+                        fluids.add(ingredient.getFluid());
                 }
             });
+            for (Fluid fluid: fluids) {
+                buckets.add(new ItemStack(fluid.getBucket()));
+            }
         }
         return buckets;
     }

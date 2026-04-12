@@ -21,7 +21,7 @@ public abstract class ProcessingViaFanCategoryMixin<T extends Recipe<?>> extends
     @ParametersAreNonnullByDefault
     public void getTooltip(ITooltipBuilder tooltip, T recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX > 55 && mouseX < 106 && mouseY > 8 && mouseY < 48) {
-            new RecipeTooltip(150)
+            new RecipeTooltip(Component.translatable("jet.unit.tick_per_item", 150, 16).getString())
                     .withDetailed(Component.translatable("jet.detail.fan"))
                     .addAll(tooltip);
         }

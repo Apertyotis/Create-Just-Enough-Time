@@ -73,7 +73,7 @@ public abstract class SequencedAssemblyCategoryMixin extends CreateRecipeCategor
                         if (stack.isEmpty() || stack.get().isEmpty()) return;
 
                         for (ProcessingOutput entry: recipe.resultPool.subList(1, recipe.resultPool.size())) {
-                            if (entry.getStack().equals(stack.get(), true)) {
+                            if (ItemStack.isSameItemSameTags(entry.getStack(), stack.get())) {
                                 tooltip.add(chanceComponent(entry.getChance() / finalTotalWeight));
                                 break;
                             }
