@@ -52,7 +52,7 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
             Operation<IRecipeSlotBuilder> original,
             @Local(argsOnly = true) EmptyingRecipe recipe)
     {
-        if (!AllConfig.display_chance_for_item_drain)
+        if (!AllConfig.display_chance_for_item_drain || recipe.getRollableResults().isEmpty())
             return original.call(instance, itemStack);
         return original.call(instance, itemStack).addRichTooltipCallback((view, tooltip) -> {
             float chance = recipe.getRollableResults().get(0).getChance();
@@ -83,7 +83,7 @@ public abstract class ItemDrainCategoryMixin extends CreateRecipeCategory<Emptyi
             Operation<IRecipeSlotBuilder> original,
             @Local(argsOnly = true) EmptyingRecipe recipe)
     {
-        if (!AllConfig.display_chance_for_item_drain)
+        if (!AllConfig.display_chance_for_item_drain || recipe.getRollableResults().isEmpty())
             return original.call(instance, iDrawable, x, y);
 
         return instance.setBackground(getRenderedSlot(recipe.getRollableResults().get(0)), x, y);

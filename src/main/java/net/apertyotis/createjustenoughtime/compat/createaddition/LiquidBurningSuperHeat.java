@@ -16,29 +16,26 @@ import java.util.List;
 import java.util.Set;
 
 public class LiquidBurningSuperHeat {
-    private static List<ItemStack> buckets;
 
     private static List<ItemStack> getBuckets() {
-        if (buckets == null) {
-            buckets = new ArrayList<>();
-            Set<Item> items = new HashSet<>();
-            Level level = Minecraft.getInstance().level;
-            if (level == null)
-                return buckets;
-            RecipeFinder.get(null, level, recipe -> {
-                if (recipe instanceof LiquidBurningRecipe burningRecipe) {
-                    return burningRecipe.isSuperheated();
-                }
-                return false;
-            }).forEach(recipe -> {
-                for (var ingredient: ((LiquidBurningRecipe) recipe).getFluidIngredient().getMatchingFluidStacks()) {
-                    if (ingredient != null)
-                        items.add(ingredient.getFluid().getBucket());
-                }
-            });
-            for (Item item: items) {
-                buckets.add(new ItemStack(item));
+        List<ItemStack> buckets = new ArrayList<>();
+        Set<Item> items = new HashSet<>();
+        Level level = Minecraft.getInstance().level;
+        if (level == null)
+            return buckets;
+        RecipeFinder.get(null, level, recipe -> {
+            if (recipe instanceof LiquidBurningRecipe burningRecipe) {
+                return burningRecipe.isSuperheated();
             }
+            return false;
+        }).forEach(recipe -> {
+            for (var ingredient: ((LiquidBurningRecipe) recipe).getFluidIngredient().getMatchingFluidStacks()) {
+                if (ingredient != null)
+                    items.add(ingredient.getFluid().getBucket());
+            }
+        });
+        for (Item item: items) {
+            buckets.add(new ItemStack(item));
         }
         return buckets;
     }
