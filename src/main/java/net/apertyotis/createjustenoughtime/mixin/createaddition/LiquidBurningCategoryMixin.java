@@ -48,10 +48,15 @@ public abstract class LiquidBurningCategoryMixin {
         } else {
             unit = Component.translatable("jet.unit.tick").getString();
         }
+
+        // 计算右对齐坐标
+        Font font = ClientMinecraftWrapper.getFont();
+        String text = String.format("%d %s", time, unit);
+        int width = ((LiquidBurningCategory)(Object) this).getBackground().getWidth();
+        int xOffset = width - font.width(text) - 8;
+
         // 不显示文字阴影
-        gg.drawString(ClientMinecraftWrapper.getFont(), String.format("%d %s", time, unit),
-                ((LiquidBurningCategory)(Object) this).getBackground().getWidth() / 2 + 35,
-                36, 4210752, false);
+        gg.drawString(font, text, xOffset, 36, 4210752, false);
     }
 
 }
